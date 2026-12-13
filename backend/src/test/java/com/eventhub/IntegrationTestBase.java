@@ -1,5 +1,6 @@
 package com.eventhub;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -68,6 +69,12 @@ public abstract class IntegrationTestBase {
         return mvc.perform(withToken(put(url), token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(payload)))
+                .andExpect(status().is(expectedStatus))
+                .andReturn();
+    }
+
+    protected MvcResult deleteJson(String url, String token, int expectedStatus) throws Exception {
+        return mvc.perform(withToken(delete(url), token))
                 .andExpect(status().is(expectedStatus))
                 .andReturn();
     }
