@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
+import org.hibernate.annotations.DynamicUpdate;
 
 /**
  * A bookable event. The seat arithmetic and the "has started" rule live here so that every
@@ -15,6 +16,9 @@ import java.time.Instant;
  */
 @Entity
 @Table(name = "events")
+// Only write columns that actually changed, so editing an event's details can never overwrite
+// seatsAvailable with a stale value read before a concurrent booking committed.
+@DynamicUpdate
 public class Event {
 
     @Id
