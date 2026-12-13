@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
+import org.hibernate.Hibernate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -61,6 +62,9 @@ public class BookingService {
 
         Long eventId = booking.getEvent().getId();
         Event event = events.findByIdForUpdate(eventId).orElseThrow(() -> eventNotFound(eventId));
+        // The booking references the event through a lazy proxy; make sure it is fully loaded
+        // before the transaction ends, because the controller reads event fields afterwards.
+        Hibernate.initialize(booking.getEvent());
 
         if (booking.isCancelled()) {
             throw new ConflictException("This booking is already cancelled");
