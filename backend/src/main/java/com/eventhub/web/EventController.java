@@ -1,5 +1,6 @@
 package com.eventhub.web;
 
+import com.eventhub.domain.Event;
 import com.eventhub.service.EventSearchCriteria;
 import com.eventhub.service.EventService;
 import com.eventhub.web.dto.EventRequest;
@@ -79,7 +80,7 @@ public class EventController {
         return toResponse(eventService.addSeats(id, request.seats()));
     }
 
-    private EventResponse toResponse(com.eventhub.domain.Event event) {
+    private EventResponse toResponse(Event event) {
         return EventResponse.from(event, clock.instant());
     }
 }
